@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+.dart_tool/
+.env
+.env.*
+!.env.example
+*.pdf
+**/coverage/
+backend/src/generated/prisma/
+
+# Logs and local editor/OS state
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Android machine-specific and signing files
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/key.properties
+*.jks
+*.keystore
+
+# Generated Apple platform files
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/macos/Flutter/ephemeral/
