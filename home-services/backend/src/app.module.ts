@@ -7,6 +7,10 @@ import { PrismaModule } from './prisma/prisma.module';
 import { HealthController } from './health.controller';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
+import { AddressesModule } from './modules/addresses/addresses.module';
+import { ProvidersModule } from './modules/providers/providers.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { CatalogModule } from './modules/services/catalog.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { validateEnv } from './config/env.validation';
@@ -19,6 +23,10 @@ import { validateEnv } from './config/env.validation';
     PrismaModule,
     AuthModule,
     UsersModule,
+    AddressesModule,
+    ProvidersModule,
+    AdminModule,
+    CatalogModule,
   ],
   controllers: [HealthController],
   providers: [

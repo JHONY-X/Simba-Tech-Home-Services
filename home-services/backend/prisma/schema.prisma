@@ -81,6 +81,7 @@ enum OutboxStatus {
 model User {
   id                String         @id @default(uuid()) @db.Uuid
   name              String
+  email             String?        @unique
   phone             String         @unique @db.VarChar(13)
   passwordHash      String
   preferredLanguage Language      @default(EN)
@@ -99,6 +100,8 @@ model User {
   reviews           Review[]
   notifications     Notification[]
   auditLogs         AuditLog[]
+  reviewedProviders Provider[]     @relation("ProviderReviewer")
+  moderatedServices Service[]      @relation("ServiceModerator")
 }
 
 model UserRole {
@@ -167,11 +170,15 @@ model Provider {
   displayName    String
   description    String?
   rejectionReason String?
+  suspensionReason String?
+  reviewedAt      DateTime?
+  reviewedById    String?        @db.Uuid
   averageRating  Decimal        @default(0) @db.Decimal(3, 2)
   reviewCount    Int            @default(0)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy     User?          @relation("ProviderReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   documents      ProviderDocument[]
   serviceAreas   ProviderServiceArea[]
   availability   Availability[]
@@ -179,6 +186,7 @@ model Provider {
   bookings       Booking[]
   @@index([status, type])
   @@index([displayName])
+  @@index([reviewedById, reviewedAt])
 }
 
 model ProviderDocument {
@@ -186,6 +194,10 @@ model ProviderDocument {
   providerId String       @db.Uuid
   type       DocumentType
   privateKey String
+  originalName String
+  mimeType   String
+  fileFormat String
+  sizeBytes  Int
   verifiedAt DateTime?
   createdAt  DateTime     @default(now())
   provider   Provider     @relation(fields: [providerId], references: [id], onDelete: Cascade)
@@ -241,15 +253,21 @@ model Service {
   pricing     ServicePricing
   priceSantim Int
   scope       String?
+  photos      Json          @default("[]")
   isActive    Boolean       @default(false)
+  moderationReason String?
+  moderatedAt DateTime?
+  moderatedById String?     @db.Uuid
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   provider    Provider      @relation(fields: [providerId], references: [id], onDelete: Cascade)
   category    Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  moderatedBy User?         @relation("ServiceModerator", fields: [moderatedById], references: [id], onDelete: SetNull)
   bookings    Booking[]
   @@index([providerId, isActive])
   @@index([categoryId, isActive])
   @@index([title])
+  @@index([moderatedById, moderatedAt])
 }
 
 model Booking {
